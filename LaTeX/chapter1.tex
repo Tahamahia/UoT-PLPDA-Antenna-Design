@@ -1,0 +1,91 @@
+\chapter{Introduction}
+
+\section{Background and Evolution of Cellular Networks}
+
+\begin{sloppypar}
+The past decade has seen a rapid transition from 4G LTE to 5G NR across global cellular markets. 4G LTE, standardized by 3GPP in Release~8 (2008), introduced an all-IP packet-switched architecture and achieved peak theoretical downlink rates of 150~Mbps using OFDMA~\cite{3gpp38101}. Subsequent LTE-Advanced releases pushed throughput beyond 1~Gbps through Carrier Aggregation and 256-QAM~\cite{balanis2016}.
+\end{sloppypar}
+
+\begin{sloppypar}
+5G New Radio, specified in Release~15 (2018), targets three service categories: enhanced Mobile Broadband (eMBB), Ultra-Reliable Low-Latency Communications (URLLC), and massive Machine-Type Communications (mMTC)~\cite{3gpp38101}. 5G operates across two ranges: FR2 (24.25--52.6~GHz) for high-bandwidth short-range links, and FR1 (410~MHz--7.125~GHz) for wide-area coverage~\cite{pozar2012}. FR1 is the practical backbone of 5G deployment because it balances capacity with propagation reach.
+\end{sloppypar}
+
+\subsection{FR1 Spectrum and the Libyan Cellular Landscape}
+
+The FR1 band is heavily fragmented due to decades of incremental spectrum allocation. In Libya, the three mobile operators use the following bands:
+
+\begin{table}[H]
+\centering
+\caption{Active Cellular Bands in Libya}
+\label{tab:libyan_bands}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Operator} & \textbf{Band} & \textbf{Frequency (MHz)} & \textbf{Standard} \\
+\midrule
+LTT        & B20   & 800   & 4G LTE \\
+LTT        & B7    & 2600  & 4G LTE \\
+Almadar    & B8    & 900   & 3G/4G \\
+Almadar    & B3    & 1800  & 4G LTE \\
+Libyana    & B1    & 2100  & 3G/4G \\
+Future     & n78   & 3500  & 5G NR \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A cellular router in Libya must therefore cover at least 800~MHz to 3500~MHz, and ideally extend to 5.5~GHz for future-proofing. This requires a single antenna element with a bandwidth ratio exceeding 6.8:1~\cite{balanis2016}.
+
+\subsection{MIMO and Capacity Scaling}
+
+MIMO technology exploits spatial degrees of freedom to multiply channel capacity. For a $4\times4$ system, capacity scales roughly as four times that of a single-antenna link, provided that the propagation channel has enough multipath richness and the antenna elements are well-isolated~\cite{shannon1948,balanis2016}. Current 3GPP Category~16 devices require $4\times4$ MIMO on the downlink, and commercial fixed wireless access (FWA) platforms use this to reach aggregate throughputs above 1~Gbps~\cite{3gpp38101}.
+
+\section{Customer Premises Equipment}
+
+Customer Premises Equipment (CPE)---cellular routers, Fixed Wireless Access (FWA) terminals---bridges cellular infrastructure and the user's local network~\cite{pozar2012}. In edge-of-cell or rural deployments, the received signal is heavily attenuated by path loss, building penetration, and foliage. Standard omnidirectional antennas in consumer routers offer 0--3~dBi gain, which is inadequate for long-range links. A directional antenna concentrates energy toward the base station, raising the signal-to-noise ratio and extending the effective range~\cite{balanis2016}.
+
+\section{Motivation for Ultra-Wideband Antennas}
+
+Modern LTE-Advanced and 5G systems use Carrier Aggregation (CA) to combine multiple frequency bands simultaneously. This demands an antenna that works across all bands at once. Traditional high-gain antennas---Yagi-Uda, parabolic, horn---are narrowband (5--15\% fractional bandwidth) and would require a separate antenna per band~\cite{balanis2016}. That is impractical.
+
+The Log-Periodic Dipole Array (LPDA), introduced by DuHamel and Isbell (1957) and formalized by Carrel (1961), is a quasi-frequency-independent structure~\cite{duhamel1957,carrel1961}. Its electrical properties repeat with the logarithm of frequency. At any given frequency, only a subset of elements (the ``active region'') is resonant, while the rest act as reflectors or directors. As frequency changes, the active region shifts along the boom. This gives stable impedance, a consistent end-fire pattern, and flat gain over a wide band.
+
+Printing the LPDA on a PCB substrate---giving a Printed LPDA (PLPDA)---makes it lightweight, cheap, and easy to manufacture~\cite{sepdiansah2020}. On FR4 substrate ($\varepsilon_r = 4.4$), the dielectric loading also shortens the elements, reducing overall size.
+
+\section{Problem Statement}
+
+Designing a PLPDA on FR4 that covers 800~MHz to 5.5~GHz (bandwidth ratio $\sim6.8:1$) is challenging for several reasons:
+
+\begin{enumerate}
+\item Maintaining $S_{11} \leq -10$~dB across such a wide band requires careful selection of the scaling factor $\tau$ and spacing factor $\sigma$.
+\item FR4 has a loss tangent of 0.02, which causes gain degradation at higher frequencies.
+\item The longest element must resonate near 800~MHz, requiring an arm length of approximately 90~mm.
+\item The total boom must fit inside a practical router chassis ($\sim$25~cm).
+\item Each element must produce a directive pattern suitable for $4\times4$ MIMO with low mutual coupling.
+\end{enumerate}
+
+\section{Project Objectives}
+
+The objectives of this project are:
+
+\begin{enumerate}
+\item Design a Printed Log-Periodic Dipole Array (PLPDA) on low-cost FR4 substrate capable of continuous coverage from 800~MHz to 5.5~GHz.
+\item Optimize the number of elements, scaling factor, and spacing factor using Carrel's design methodology and full-wave simulation in Ansys HFSS.
+\item Verify that the antenna meets the standard impedance matching criterion ($S_{11} \leq -10$~dB and VSWR~$\leq 2:1$) across the entire operating band.
+\item Evaluate the radiation performance---including gain, radiation patterns, and efficiency---at all Libyan cellular frequencies.
+\item Assess the antenna's suitability for integration into a $4\times4$ MIMO fixed wireless access system.
+\end{enumerate}
+
+\section{Project Organization}
+
+This project report has six chapters:
+
+Chapter~1: Introduction --- Covers the background, Libyan cellular bands, MIMO motivation, and project objectives.
+
+Chapter~2: Antenna Fundamentals and Theoretical Background --- Presents the electromagnetic theory, antenna parameters, and LPDA design equations.
+
+Chapter~3: Literature Review --- Reviews published work on PLPDAs and MIMO antennas, identifying the research gap.
+
+Chapter~4: Design Methodology and Simulation Setup --- Details the element calculations, feed design, and HFSS configuration.
+
+Chapter~5: Results and Discussion --- Presents simulated S-parameters, radiation patterns, gain, and discusses optimization and hardware integration.
+
+Chapter~6: Conclusion and Future Work --- Summarizes findings and outlines next steps.

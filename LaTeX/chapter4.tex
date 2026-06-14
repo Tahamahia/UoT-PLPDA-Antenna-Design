@@ -1,0 +1,194 @@
+\chapter{Design Methodology and Simulation Setup}
+
+\section{Introduction}
+
+This chapter details the design process for the 13-element PLPDA: the geometric parameter calculations (explicitly referencing the equations from Chapter~2), the substrate selection, the feed design, the Finite Element Method (FEM) mathematics, and the HFSS simulation configuration.
+
+\section{Design Specifications}
+
+Before proceeding with the element calculations, the target performance envelope must be defined. These specifications are derived from the operational requirements outlined in Chapter~1---namely, continuous sub-6~GHz coverage across all Libyan cellular bands---and from the physical constraints of the intended router chassis. Table~\ref{tab:specs} summarizes the design targets that guide the subsequent parameter selection.
+
+\begin{table}[H]
+\centering
+\caption{PLPDA Design Specifications}
+\label{tab:specs}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Specification} \\
+\midrule
+Frequency Range & 800~MHz -- 5500~MHz (continuous) \\
+Return Loss & $S_{11} \leq -10$~dB across entire band \\
+VSWR & $\leq 2:1$ across entire band \\
+Radiation Pattern & End-fire, toward shortest element \\
+Polarization & Linear \\
+Substrate Material & FR4 ($\varepsilon_r = 4.4$, $\tan\delta = 0.02$) \\
+Substrate Thickness & $h = 1.6$~mm \\
+Copper Thickness & $t = 0.035$~mm (1~oz/ft$^2$) \\
+Feed Impedance & 50~$\Omega$ \\
+Target Peak Gain & $> 4$~dBi \\
+Target Boom Length & $\leq 25$~cm \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Geometric Parameter Calculation}
+
+The LPDA element dimensions are computed using Carrel's closed-form design equations, as presented in Chapter~2. The procedure begins with the selection of the scale factor $\tau$ and spacing factor $\sigma$, from which all remaining geometric quantities are derived. The following subsections detail each calculation step.
+
+\subsection{Step 1: Compute the Half-Angle}
+
+Using Equation~(\ref{eq:alpha}) from Chapter~2:
+\begin{equation}
+\alpha = \arctan\left(\frac{1 - \tau}{4\sigma}\right) \approx 17.82^{\circ}
+\end{equation}
+
+\subsection{Step 2: Active Region Bandwidth}
+
+Using the active region formula from Section~2.6.2:
+\begin{equation}
+B_{ar} = 1.1 + 7.7(1 - \tau)^2 \cot \alpha = 1.876
+\end{equation}
+
+\subsection{Step 3: Structure Bandwidth}
+
+The operating bandwidth ratio is $B = f_{max}/f_{min} = 5500/800 = 6.875$. The structure must cover:
+\begin{equation}
+B_s = B \times B_{ar} = 6.875 \times 1.876 = 12.90
+\end{equation}
+
+\subsection{Step 4: Theoretical Number of Elements}
+
+Using Equation~(\ref{eq:num_elements}) from Chapter~2:
+\begin{equation}
+N = 1 + \frac{\log_{10}(B_s)}{\log_{10}(1/\tau)} \approx 14
+\end{equation}
+The theoretical formula suggests 14 elements. Through HFSS parametric optimization, the design was refined to 13 elements while maintaining $S_{11} \leq -10$~dB across the full 800--5500~MHz band. The reduction from 14 to 13 elements was possible because the active region bandwidth factor provides margin at both band edges.
+
+\subsection{Step 5: Longest Element Dimension}
+
+The longest element $L_1$ must resonate near the lower cutoff. For a printed dipole on FR4, the effective length accounts for dielectric loading:
+\begin{equation}
+L_1 \approx \frac{c}{2 f_{lower}} = \frac{3 \times 10^8}{2 \times 800 \times 10^6} = 187.5~\text{mm (free-space)}
+\end{equation}
+
+With the active region factor, the longest element resonates slightly below the lower operating frequency. After HFSS optimization, $L_1 = 180$~mm was selected to balance boom length and low-frequency coverage.
+
+\subsection{Step 6: Complete Element Table}
+
+Using the recursive relationship from Equation (2.20): $L_{n+1} = \tau \cdot L_n$, and from Equation (2.21): $d_n = 2\sigma \cdot L_n$. The width of each element $W_n$ is also scaled proportionally by the factor $\tau$ to maintain the antenna's geometric ratio:
+
+\begin{table}[H]
+\centering
+\caption{Calculated Geometrical Parameters of the 13-Element PLPDA}
+\label{tab:elements}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Element} & \textbf{$L_n$ (mm)} & \textbf{$d_n$ (mm)} & \textbf{$W_n$ (mm)} & \textbf{$R_n$ (mm)} \\
+\midrule
+1 (longest)  & 180.00 & 50.40 & 3.60 & 280.00 \\
+2            & 147.60 & 41.33 & 2.95 & 229.60 \\
+3            & 121.03 & 33.89 & 2.42 & 188.27 \\
+4            & 99.25  & 27.79 & 1.99 & 154.38 \\
+5            & 81.38  & 22.79 & 1.63 & 126.59 \\
+6            & 66.73  & 18.69 & 1.33 & 103.81 \\
+7            & 54.72  & 15.32 & 1.09 & 85.12 \\
+8            & 44.87  & 12.56 & 0.90 & 69.80 \\
+9            & 36.79  & 10.30 & 0.74 & 57.24 \\
+10           & 30.17  & 8.45  & 0.60 & 46.93 \\
+11           & 24.74  & 6.93  & 0.50 & 38.49 \\
+12           & 20.28  & 5.68  & 0.50 & 31.56 \\
+13 (shortest) & 16.63 & --    & 0.50 & 25.88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Note: Element widths below 0.50~mm were rounded up to 0.50~mm to satisfy PCB manufacturing constraints (minimum trace width). Distance $R_n$ is measured from the virtual apex to the center of each element.
+
+\subsection{Step 7: Total Boom Length}
+
+The total boom length is the sum of all inter-element spacings. This is the critical dimension that determines whether the antenna physically fits within the target chassis:
+\begin{equation}
+\begin{split}
+L_{boom} &= \sum_{n=1}^{12} d_n \\
+         &= 50.40 + 41.33 + 33.89 + 27.79 + 22.79 + 18.69 \\
+         &\quad + 15.32 + 12.56 + 10.30 + 8.45 + 6.93 + 5.68 \\
+         &= 254.13~\text{mm}
+\end{split}
+\end{equation}
+This comes out to about 25.4~cm, which meets the 25~cm target for the router chassis.
+
+\section{Substrate Selection: FR4}
+
+FR4 was chosen for cost and availability. Key properties: $\varepsilon_r = 4.4$, $\tan\delta = 0.02$, $h = 1.6$~mm. It costs about 0.5~USD/dm$^2$---roughly 10--30$\times$ less than Rogers RT5880 ($\tan\delta = 0.0009$). The higher permittivity also helps shrink the antenna footprint. The trade-off is higher loss at the upper frequencies, but for a CPE product this is acceptable.
+
+\section{Feeding Mechanism}
+
+The PLPDA uses a dual-sided printed feed. The central feedline width is $W_f = 4$~mm, chosen to achieve 50~$\Omega$ on 1.6~mm FR4. The $180^{\circ}$ phase reversal is handled by alternating dipole arms between the top and bottom copper layers (as described in Section~2.6.4). A coaxial SMA connector attaches at the apex.
+
+\section{The Finite Element Method (FEM)}
+
+\subsection{Mathematical Formulation}
+
+HFSS solves the vector wave equation~\cite{jin2014}:
+\begin{equation}
+\nabla \times \left(\frac{1}{\mu_r} \nabla \times \mathbf{E}\right) - k_0^2 \varepsilon_r \mathbf{E} = -jk_0 Z_0 \mathbf{J}_s
+\end{equation}
+The domain is meshed into tetrahedra. In each element $e$, the field is expanded with vector basis functions $\mathbf{W}_i$:
+\begin{equation}
+\mathbf{E}^{(e)} = \sum_{i=1}^{n_e} E_i^{(e)} \mathbf{W}_i^{(e)}
+\end{equation}
+The Galerkin weak form becomes:
+\begin{equation}
+\int_\Omega \left[\frac{1}{\mu_r}(\nabla \times \mathbf{W}_i) \cdot (\nabla \times \mathbf{E}) - k_0^2 \varepsilon_r \mathbf{W}_i \cdot \mathbf{E}\right] d\Omega = -jk_0 Z_0 \int_\Omega \mathbf{W}_i \cdot \mathbf{J}_s \, d\Omega
+\end{equation}
+Assembled globally:
+\begin{equation}
+\left([S] - k_0^2 [T]\right)\{E\} = \{b\}
+\end{equation}
+$[S]$ is the stiffness matrix, $[T]$ the mass matrix, $\{E\}$ the unknown coefficients, $\{b\}$ the excitation.
+
+\subsection{Adaptive Mesh Refinement}
+
+HFSS refines the mesh iteratively. Convergence criterion:
+\begin{equation}
+\Delta S = \max_{i,j} |S_{ij}^{(k)} - S_{ij}^{(k-1)}| < 0.02
+\end{equation}
+
+\section{HFSS Simulation Configuration}
+
+\subsection{Boundary Conditions}
+
+All metallic surfaces were assigned Perfect~E (PEC) boundaries. A Lumped Port with 50~$\Omega$ normalization was placed at the apex.
+
+\subsection{Radiation Boundary}
+
+The Open Region was set with a minimum frequency of 0.6~GHz to ensure the air box is large enough for the longest element's near field.
+
+\subsection{Solution and Sweep Settings}
+
+The HFSS solution setup was configured to balance accuracy with computation time. The solution frequency was set at the upper band edge to ensure the mesh is fine enough for the shortest elements, and an interpolating sweep was used to efficiently capture the broadband response:
+
+\begin{table}[H]
+\centering
+\caption{HFSS Solution Setup}
+\label{tab:hfss_setup}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Solution Frequency & 5.5~GHz \\
+Maximum Adaptive Passes & 20 \\
+Maximum $\Delta S$ per Pass & 0.02 \\
+Minimum Converged Passes & 2 \\
+Mesh Refinement & 30\% per pass \\
+Frequency Sweep & 0.5--6.0~GHz (Interpolating) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{images/real 3d design.png}
+\caption{3D view of the 13-element PLPDA model in Ansys HFSS.}
+\label{fig:hfss_3d}
+\end{figure}

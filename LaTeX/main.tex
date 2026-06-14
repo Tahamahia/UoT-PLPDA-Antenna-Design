@@ -1,0 +1,201 @@
+% main.tex — 13-Element PLPDA Project Report (University of Tripoli)
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ========== PACKAGES ==========
+\usepackage{fontspec}
+\usepackage{polyglossia}
+
+% إعداد اللغة الأساسية (الإنجليزي) واللغة الثانوية (العربي)
+\setmainlanguage{english}
+\setotherlanguage{arabic}
+
+% تحديد الخط الإنجليزي ليكون Times New Roman زي ما كنت تبي
+\setmainfont{Times New Roman}
+
+% تحديد الخط العربي (تقدر تغيره لـ Arial لو حبيت)
+\newfontfamily\arabicfont[Script=Arabic]{Arial}
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{grffile}           % handles spaces in file paths
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{bm}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{polar}
+%\usepackage{microtype}
+
+
+
+
+% ========== PAGE STYLE ==========
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ========== CHAPTER TITLE FORMAT ==========
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\centering}
+  {CHAPTER \thechapter}{12pt}{\Large\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+
+% ========== GRAPHICS PATH ==========
+\graphicspath{
+  {images/}
+  {figures/}
+  {../../}
+  {../../../Documents/boga/test 3/results/}
+}
+
+% ========== CHAPTER DIVIDER PAGE ==========
+\newcommand{\chapterdivider}[1]{%
+  \cleardoublepage
+  \thispagestyle{empty}
+  \vspace*{\fill}
+  \begin{center}
+    \Huge\bfseries #1
+  \end{center}
+  \vspace*{\fill}
+  \newpage
+}
+
+% ========== DOCUMENT BEGIN ==========
+\begin{document}
+
+% ===== FRONT MATTER =====
+\pagenumbering{roman}
+
+% --- Title Page ---
+\begin{titlepage}
+\begin{center}
+
+\includegraphics[width=3.5cm]{images/uot_logo.png}\\[0.5cm]
+
+{\large \textbf{University of Tripoli}}\\[0.1cm]
+{\large Faculty of Engineering}\\[0.1cm]
+{\large Electrical and Electronic Engineering Department}
+
+\vfill
+
+{\LARGE \textbf{Design of an Ultra Wideband Printed Log Periodic Dipole Array for 4G/5G Sub 6GHz Applications}}
+
+\vfill
+
+{\large A Project Report Submitted in Partial Fulfillment of the\\Requirements for the Degree of Bachelor of Science in\\Electronics and Communication Engineering}
+
+\vfill
+
+{\large \textbf{Prepared by:}}\\[0.2cm]
+{\large Taha Abdulmula Mahaya}\\[0.1cm]
+{\large Student ID: 2190206060}
+
+\vfill
+
+{\large \textbf{Supervised by:}}\\[0.2cm]
+{\large Eng.\ Abdullah Abu Qrain}
+
+\vfill
+
+{\large Spring 2026}\\[0.2cm]
+{\large Tripoli -- Libya}
+
+\end{center}
+\end{titlepage}
+
+% --- Acknowledgements ---
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+First and foremost, I would like to express my deepest gratitude to my supervisor, Eng. Abdullah Abu Qrain, for his invaluable guidance, continuous support, and immense technical knowledge throughout the course of this project. His mentorship and insightful feedback have been instrumental in the successful completion of this work.
+
+I would also like to extend my sincere thanks to the faculty members and staff of the Electrical and Electronic Engineering Department at the University of Tripoli for providing a strong academic foundation and a highly supportive learning environment over the past years.
+
+Finally, I owe my deepest appreciation to my family for their unwavering love, patience, and encouragement. To my friends and colleagues, thank you for your collaboration, insightful discussions, and moral support during the challenging moments of this research journey.
+
+% --- Abstract (English) ---
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\input{abstract}
+% --- Abstract (Arabic) ---
+{\begingroup
+\chapter*{\begin{Arabic}ملخص\end{Arabic}}
+\addcontentsline{toc}{chapter}{Arabic Abstract}
+\endgroup}
+
+\begin{Arabic}
+يخلق التوسع المستمر في نشر شبكات الجيل الرابع \LR{(4G LTE)} والجيل الخامس \LR{(5G Sub-6 GHz)} عبر نطاقات ترددية متباعدة ومجزأة حاجة ماسة لتطوير أجهزة استقبال طرفية \LR{(CPE)} متقدمة. وللاستفادة القصوى من تقنية دمج الحزم \LR{(Carrier Aggregation)} ومضاعفة سرعات نقل البيانات دون تعقيد استخدام عدة هوائيات ضيقة النطاق، تبرز الضرورة الملحة لوجود بنية إشعاعية موحدة وفائقة النطاق.
+
+تُعد مصفوفة ثنائي القطب اللوغاريتمي الدوري \LR{(LPDA)} حلاً مثالياً لهذا التحدي. فبفضل اعتمادها على مبادئ الهوائيات شبه المستقلة عن التردد، تسمح عناصرها المتدرجة هندسياً بتوفير إشعاع موجه ومستقر وتوافق ممانعة ممتاز عبر نطاقات ترددية واسعة جداً.
+
+يعرض هذا المشروع منهجية متكاملة لتصميم، ومحاكاة، وتصنيع، واختبار نسخة مطبوعة من هذا الهوائي \LR{(PLPDA)} مصممة خصيصاً لتتواءم مع البنية التحتية لقطاع الاتصالات في ليبيا. تم تحسين التصميم كهرومغناطيسياً باستخدام برنامج \LR{Ansys HFSS} لضمان كفاءة الأداء مع الحفاظ على حجم مدمج يتسع داخل أجهزة التوجيه التجارية. وعقب التصنيع المادي الدقيق باستخدام تقنية الحفر الكيميائي على ركيزة \LR{(FR4)}، تم تجميع النموذج داخل هيكل بلاستيكي مطبوع ثلاثي الأبعاد. أثبتت الاختبارات الميدانية المكثفة على الشبكات الخلوية الحية باستخدام تقنية \LR{(4x4 MIMO)} كفاءة البنية المقترحة، مسجلةً تحسناً كبيراً في استقرار الاتصال وسرعات نقل البيانات، مما يؤكد نجاح التصميم كحل عملي وفعال لتطبيقات الإنترنت اللاسلكي الثابت.
+\end{Arabic}
+\newpage
+
+% --- Table of Contents ---
+{\setlength{\cftbeforetoctitleskip}{-1em}
+\tableofcontents}
+\newpage
+
+% --- List of Figures ---
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\newpage
+
+% --- List of Tables ---
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\newpage
+
+% --- List of Abbreviations ---
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begin{flushleft}
+\input{abbreviations}
+\end{flushleft}
+\newpage
+
+% ===== MAIN MATTER =====
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\makeatletter
+\renewcommand{\@biblabel}[1]{[#1]}
+\makeatother
+\setcounter{enumiv}{0}
+
+\chapterdivider{Chapter 1: Introduction}
+\input{chapter1}
+
+\chapterdivider{Chapter 2: Antenna Fundamentals and Theoretical Background}
+\input{chapter2}
+
+\chapterdivider{Chapter 3: Literature Review}
+\input{chapter3}
+
+\chapterdivider{Chapter 4: Design Methodology and Simulation Setup}
+\input{chapter4}
+
+\chapterdivider{Chapter 5: Results and Discussion}
+\input{chapter5}
+
+\chapterdivider{Chapter 6: Conclusion and Future Work}
+\input{chapter6}
+
+% ===== REFERENCES =====
+\addcontentsline{toc}{chapter}{References}
+\input{references_manual}
+
+\end{document}

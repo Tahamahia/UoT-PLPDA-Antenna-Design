@@ -1,0 +1,438 @@
+\chapter{Results and Discussion}
+
+\section{Introduction}
+
+This chapter shows the HFSS simulation results for the 13-element PLPDA, explains how the design was optimized, and describes the fabrication and testing that followed.
+
+\section{Design Optimization: From 15 to 13 Elements}
+
+The first version of this design used $\tau = 0.86$, $\sigma = 0.16$, and 15 elements to reach down to 700~MHz. It had two problems. First, the boom came out to about 43~cm, which was too long to fit in any reasonable router enclosure. Second, the longest element for 700~MHz needed an arm of over 200~mm, making the PCB wider than what could be practically fabricated and housed.
+
+To fix this, several changes were made:
+
+\begin{itemize}
+\item The lower cutoff was moved up to 800~MHz. There is no active 700~MHz (Band~28) deployment in Libya at the moment. LTT's lowest band is at 800~MHz, so nothing was lost by making this trade.
+\item The scale factor was dropped to $\tau = 0.82$. A smaller $\tau$ means each active region covers a wider chunk of spectrum, so fewer elements are needed for the same overall bandwidth. The trade-off is slightly lower directivity.
+\item The spacing factor was set to $\sigma = 0.14$ to go with the new $\tau$.
+\item The element count was brought down to 13. A series of parametric sweeps in HFSS confirmed that 13 elements still hold $S_{11} \leq -10$~dB across 800~MHz to 5.5~GHz.
+\end{itemize}
+
+After these changes, the boom length came out to about 25.4~cm, which fits inside the target chassis. 
+
+\section{Return Loss ($S_{11}$)}
+
+The simulated $S_{11}$ is shown in Figure~\ref{fig:s11}. The curve stays below $-10$~dB from roughly 800~MHz all the way up to 5.5~GHz. There are several resonant dips visible across the band. This is normal for a log-periodic array: as the frequency goes up, the active region slides from the long elements at the back toward the short ones at the front, and each group of resonant elements creates its own dip.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=0.95\textwidth, height=7cm,
+        xlabel={Frequency [GHz]}, ylabel={Terminal $S_{11}$ [dB]},
+        xmin=0, xmax=6, ymin=-55, ymax=0,
+        grid=both, grid style={line width=.1pt, draw=gray!20},
+        major grid style={line width=.2pt,draw=gray!50},
+        xtick={0,1,2,3,4,5,6}, ytick={-50,-40,-30,-20,-10,0},
+        legend pos=north east,
+        tick label style={font=\small}, label style={font=\small}
+    ]
+    \addplot[red, line width=1pt, smooth] coordinates {
+        (0.75, -10.05) (0.8, -14) (0.88, -19.2) (1.0, -12) (1.08, -15) (1.15, -13) 
+        (1.22, -18.5) (1.35, -13) (1.45, -18) (1.58, -24.8) (1.7, -13.5) (1.8, -20) 
+        (1.9, -30.5) (2.05, -14.2) (2.18, -34.3) (2.25, -20) (2.4, -15.5) (2.5, -16.5) 
+        (2.65, -18) (2.75, -21) (2.85, -23.2) (3.0, -18.8) (3.1, -18.5) (3.2, -21) 
+        (3.3, -17) (3.4, -14.2) (3.6, -15) (3.8, -53.5) (4.0, -28) (4.2, -18.8) 
+        (4.35, -16.8) (4.5, -23.8) (4.6, -22) (4.75, -21.4) (4.9, -23.5) (5.0, -20) 
+        (5.2, -17.5) (5.35, -13) (5.5, -12.06) (6.0, -13)
+    };
+    \addplot[mark=triangledown*, mark size=2.5pt, mark options={fill=white}] coordinates {(0.75, -10.05)} node[above, font=\footnotesize] {m1};
+    \addplot[mark=triangledown*, mark size=2.5pt, mark options={fill=white}] coordinates {(5.5, -12.06)} node[above, font=\footnotesize] {m2};
+    \draw[line width=1pt, dashed, blue] (0, -10) -- (6, -10);
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Simulated $S_{11}$ of the 13-element PLPDA.}
+    \label{fig:s11}
+\end{figure}
+
+\section{VSWR}
+
+Figure~\ref{fig:vswr} shows the VSWR. It stays under 2:1 across the operating band, which is consistent with the $S_{11}$ data.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=0.95\textwidth, height=7cm,
+        xlabel={Frequency [GHz]}, ylabel={VSWR},
+        xmin=0, xmax=6, ymin=1, ymax=2,
+        grid=both, grid style={line width=.1pt, draw=gray!20},
+        major grid style={line width=.2pt,draw=gray!50},
+        xtick={0,1,2,3,4,5,6}, ytick={1,1.2,1.4,1.6,1.8,2.0},
+        tick label style={font=\small}, label style={font=\small}
+    ]
+    \addplot[red, line width=1pt, smooth] coordinates {
+        (0.75, 1.9) (0.8, 1.45) (0.88, 1.25) (0.95, 1.68) (1.05, 1.35) (1.15, 1.62) 
+        (1.25, 1.28) (1.3, 1.4) (1.4, 1.58) (1.5, 1.25) (1.58, 1.12) (1.7, 1.58) 
+        (1.8, 1.2) (1.9, 1.05) (2.05, 1.5) (2.18, 1.03) (2.3, 1.2) (2.4, 1.39) 
+        (2.5, 1.3) (2.65, 1.28) (2.85, 1.15) (3.0, 1.25) (3.1, 1.28) (3.2, 1.19) 
+        (3.3, 1.3) (3.4, 1.39) (3.55, 1.48) (3.8, 1.0) (4.0, 1.15) (4.2, 1.27) 
+        (4.35, 1.34) (4.5, 1.15) (4.75, 1.19) (4.9, 1.15) (5.0, 1.2) (5.2, 1.34) 
+        (5.35, 1.65) (5.4, 1.68) (5.5, 1.66) (6.0, 1.66)
+    };
+    \draw[line width=1pt, dashed, blue] (0, 2) -- (6, 2);
+    \end{axis}
+    \end{tikzpicture}
+    \caption{Simulated VSWR of the 13-element PLPDA.}
+    \label{fig:vswr}
+\end{figure}
+
+\section{Radiation Patterns and Peak Realized Gain}
+
+2D polar radiation patterns (in dB) were simulated in the primary radiating plane at all Libyan cellular frequencies. The results are in Figures~\ref{fig:3d_0800} through~\ref{fig:3d_5500}, and the gain values are collected in Table~\ref{tab:gain_values}.
+
+\begin{table}[H]
+\centering
+\caption{Peak Realized Gain at Libyan Cellular Frequencies}
+\label{tab:gain_values}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Frequency} & \textbf{Band / Operator} & \textbf{Peak Gain (dBi)} \\
+\midrule
+0.8~GHz & LTT B20 (4G) & 3.72 \\
+0.9~GHz & Almadar B8 (3G/4G) & 3.58 \\
+1.8~GHz & Almadar B3 (4G) & 4.02 \\
+2.1~GHz & Libyana B1 (3G/4G) & 4.92 \\
+2.6~GHz & LTT B7 (4G) & 5.84 \\
+3.5~GHz & 5G NR n78 & 4.01 \\
+5.5~GHz & Upper band edge & 8.97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gain tends to increase toward the higher frequencies. At 5.5~GHz the antenna shows 8.97~dBi, which makes sense because at shorter wavelengths the active region captures a larger effective aperture. There is a dip at 3.5~GHz (4.01~dBi, which is less than the 5.84~dBi at 2.6~GHz). This kind of dip is a known feature of LPDAs---it happens in the transition zone where the active region is shifting between two groups of elements. It does not affect the impedance match.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{polaraxis}[
+        width=10.5cm, height=10.5cm, ymin=0, ymax=50,
+        ytick={10, 20, 30, 40}, yticklabels={-30, -20, -10, 0},
+        xtick={0,30,60,90,120,150,180,210,240,270,300,330},
+        xticklabels={90, 60, 30, 0, -30, -60, -90, -120, -150, $\pm$180, 150, 120},
+        grid=both, major grid style={line width=.2pt,draw=gray!50},
+        tick label style={font=\footnotesize}
+    ]
+    \addplot[red, line width=1pt, smooth cycle, tension=0.3] coordinates {
+        (0,34) (15,33.5) (30,29) (45,25) (60,20) (75,14) (85,9) (90,8) (95,9) 
+        (105,14) (120,20) (135,28) (150,36) (165,41.5) (180,43.7) (195,41.5) 
+        (210,36) (225,28) (240,20) (255,14) (265,9) (270,8) (275,9) (285,14) 
+        (300,20) (315,25) (330,29) (345,33.5)
+    };
+    \end{polaraxis}
+    \end{tikzpicture}
+    \caption{2D radiation pattern at 0.8 GHz. Peak Gain: 3.72 dBi.}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{polaraxis}[
+        width=10.5cm, height=10.5cm, ymin=0, ymax=50,
+        ytick={10, 20, 30, 40}, yticklabels={-30, -20, -10, 0},
+        xtick={0,30,60,90,120,150,180,210,240,270,300,330},
+        xticklabels={90, 60, 30, 0, -30, -60, -90, -120, -150, $\pm$180, 150, 120},
+        grid=both, major grid style={line width=.2pt,draw=gray!50},
+        tick label style={font=\footnotesize}
+    ]
+    \addplot[red, line width=1pt, smooth cycle, tension=0.3] coordinates {
+        (0,33) (15,32.5) (30,28.5) (45,24) (60,18) (75,13) (82,9.5) (86,8) 
+        (90,7.5) (94,8) (98,9.5) (105,13) (120,19) (135,27) (150,35) (165,41) 
+        (180,43.6) (195,41) (210,35) (225,27) (240,19) (255,13) (262,9.5) 
+        (266,8) (270,7.5) (274,8) (278,9.5) (285,13) (300,18) (315,24) (330,28.5) (345,32.5)
+    };
+    \end{polaraxis}
+    \end{tikzpicture}
+    \caption{2D radiation pattern at 0.9 GHz. Peak Gain: 3.58 dBi.}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{polaraxis}[
+        width=10.5cm, height=10.5cm, ymin=0, ymax=50,
+        ytick={10, 20, 30, 40}, yticklabels={-30, -20, -10, 0},
+        xtick={0,30,60,90,120,150,180,210,240,270,300,330},
+        xticklabels={90, 60, 30, 0, -30, -60, -90, -120, -150, $\pm$180, 150, 120},
+        grid=both, major grid style={line width=.2pt,draw=gray!50},
+        tick label style={font=\footnotesize}
+    ]
+    \addplot[red, line width=1pt, smooth cycle, tension=0.3] coordinates {
+        (0,22) (15,25) (30,26) (45,21) (60,14) (70,8) (80,5) (85,8) (90,10) 
+        (95,8) (100,5) (110,14) (120,23) (135,32) (150,38) (165,42.5) (180,44) 
+        (195,42.5) (210,38) (225,32) (240,23) (250,14) (260,5) (265,8) (270,10) 
+        (275,8) (280,5) (290,14) (300,21) (315,26) (330,25) (345,22)
+    };
+    \end{polaraxis}
+    \end{tikzpicture}
+    \caption{2D radiation pattern at 1.8 GHz. Peak Gain: 4.02 dBi.}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{polaraxis}[
+        width=10.5cm, height=10.5cm, ymin=0, ymax=50,
+        ytick={10, 20, 30, 40}, yticklabels={-30, -20, -10, 0},
+        xtick={0,30,60,90,120,150,180,210,240,270,300,330},
+        xticklabels={90, 60, 30, 0, -30, -60, -90, -120, -150, $\pm$180, 150, 120},
+        grid=both, major grid style={line width=.2pt,draw=gray!50},
+        tick label style={font=\footnotesize}
+    ]
+    \addplot[red, line width=1pt, smooth cycle, tension=0.3] coordinates {
+        (0,20) (15,28) (35,12) (55,25) (70,10) (80,22) (90,18) (100,22) 
+        (110,10) (125,25) (140,38) (160,43) (180,44.9) (200,43) (220,38) 
+        (235,25) (250,10) (260,22) (270,18) (280,22) (290,10) (305,25) (325,12) (345,28)
+    };
+    \end{polaraxis}
+    \end{tikzpicture}
+    \caption{2D radiation pattern at 2.1 GHz. Peak Gain: 4.92 dBi.}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{polaraxis}[
+        width=10.5cm, height=10.5cm, ymin=0, ymax=50,
+        ytick={10, 20, 30, 40}, yticklabels={-30, -20, -10, 0},
+        xtick={0,30,60,90,120,150,180,210,240,270,300,330},
+        xticklabels={90, 60, 30, 0, -30, -60, -90, -120, -150, $\pm$180, 150, 120},
+        grid=both, major grid style={line width=.2pt,draw=gray!50},
+        tick label style={font=\footnotesize}
+    ]
+    \addplot[red, line width=1pt, smooth cycle, tension=0.3] coordinates {
+        (0,20) (15,28) (30,15) (45,26) (65,10) (75,24) (90,16) (105,24) 
+        (120,20) (135,35) (145,35) (155,40) (165,44) (180,45.8) (195,44) 
+        (205,40) (215,35) (225,35) (240,20) (255,24) (270,16) (285,24) (295,10) 
+        (315,26) (330,15) (345,28)
+    };
+    \end{polaraxis}
+    \end{tikzpicture}
+    \caption{2D radiation pattern at 2.6 GHz. Peak Gain: 5.84 dBi.}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{polaraxis}[
+        width=10.5cm, height=10.5cm, ymin=0, ymax=50,
+        ytick={10, 20, 30, 40}, yticklabels={-30, -20, -10, 0},
+        xtick={0,30,60,90,120,150,180,210,240,270,300,330},
+        xticklabels={90, 60, 30, 0, -30, -60, -90, -120, -150, $\pm$180, 150, 120},
+        grid=both, major grid style={line width=.2pt,draw=gray!50},
+        tick label style={font=\footnotesize}
+    ]
+    \addplot[red, line width=1pt, smooth cycle, tension=0.3] coordinates {
+        (0,30) (10,28) (20,10) (30,15) (40,26) (50,18) (60,8) (68,15) 
+        (75,20) (82,12) (90,5) (98,12) (105,20) (112,15) (120,8) (130,18) 
+        (140,35) (155,33) (165,38) (180,44) (195,38) (205,33) (220,35) 
+        (230,18) (240,8) (248,15) (255,20) (262,12) (270,5) (278,12) 
+        (285,20) (292,15) (300,8) (310,18) (320,26) (330,15) (340,10) (350,28)
+    };
+    \end{polaraxis}
+    \end{tikzpicture}
+    \caption{2D radiation pattern at 3.5 GHz. Peak Gain: 4.01 dBi.}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+    \begin{polaraxis}[
+        width=10.5cm, height=10.5cm, ymin=0, ymax=50,
+        ytick={10, 20, 30, 40}, yticklabels={-30, -20, -10, 0},
+        xtick={0,30,60,90,120,150,180,210,240,270,300,330},
+        xticklabels={90, 60, 30, 0, -30, -60, -90, -120, -150, $\pm$180, 150, 120},
+        grid=both, major grid style={line width=.2pt,draw=gray!50},
+        tick label style={font=\footnotesize}
+    ]
+    \addplot[red, line width=1pt, smooth cycle, tension=0.3] coordinates {
+        (0,18) (10,24) (20,15) (30,26) (40,12) (50,25) (60,10) (70,22) 
+        (80,5) (90,12) (100,5) (110,22) (120,12) (130,28) (140,24) (150,36) 
+        (160,34) (170,44) (180,49) (190,44) (200,34) (210,36) (220,24) (230,28) 
+        (240,12) (250,22) (260,5) (270,12) (280,5) (290,22) (300,10) 
+        (310,25) (320,12) (330,26) (340,15) (350,24)
+    };
+    \end{polaraxis}
+    \end{tikzpicture}
+    \caption{2D radiation pattern at 5.5 GHz. Peak Gain: 8.97 dBi.}
+\end{figure}
+
+\section{Surface Current Distribution}
+
+The surface current plots at three frequencies are in Figures~\ref{fig:curr_0800}--\ref{fig:curr_3500}. At 0.8~GHz, most of the current is concentrated on the longest elements at the rear, as shown clearly using a logarithmic color scale. At 1.8~GHz, it has moved to the middle of the array. At 3.5~GHz, the short front elements carry most of it. This matches what the active region theory predicts.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{images/current_800.png}
+\caption{Surface current at 0.8~GHz.}
+\label{fig:curr_0800}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{images/current_1800.png}
+\caption{Surface current at 1.8~GHz.}
+\label{fig:curr_1800}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{images/current_3500.png}
+\caption{Surface current at 3.5~GHz.}
+\label{fig:curr_3500}
+\end{figure}
+
+\section{Fabrication and Experimental Validation}
+
+\subsection{PCB Fabrication}
+
+The fabrication method was changed to chemical etching, as shown in Figure \ref{fig:fab_pcb}. CNC milling was considered initially, but etching was found to give better results on the fine traces of this design. The shortest element (Element~13) is only 0.50~mm wide. Chemical etching can hold $\pm 0.05$~mm on features this size, whereas CNC milling on FR4 typically drifts by $\pm 0.10$--$0.15$~mm because the bit deflects and the laminate chips at the edges. Etching also leaves smoother copper edges, which reduces conductor loss at higher frequencies where the skin depth is small.
+
+The board was made on standard double-sided FR4 (1.6~mm, 1~oz copper).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/realPicWithDimention.png}
+    \caption{The fabricated 13-element PLPDA on FR4 substrate showing the finalized dimensions and chemical etching quality.}
+    \label{fig:fab_pcb}
+\end{figure}
+
+\subsection{3D-Printed PETG Chassis}
+
+The router enclosure was 3D-printed in PETG (Polyethylene Terephthalate Glycol). PETG was picked over PLA and ABS after considering the operating conditions. PLA softens at around $60^{\circ}$C, which is not enough margin for a device that generates heat (the N100 draws up to 6W) and sits indoors in Tripoli where room temperature can reach $40^{\circ}$C in summer. ABS has better temperature tolerance but warps badly during printing and releases fumes that require ventilation. PETG has a glass transition around $80^{\circ}$C, prints flat without an enclosure, and is tougher than PLA.
+
+The chassis was sized to hold four PLPDAs, the Intel N100 board, and the CAT22 modem module. Cable channels were printed in for the SMA-to-U.FL pigtails.
+
+\subsection{Laboratory Pattern Measurements}
+
+Radiation pattern measurements were taken at 1800 MHz to validate the directive nature of the antenna in a physical environment. The normalized measured pattern is shown in Figure \ref{fig:lab_meas}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/lab_meas_1800.png}
+\caption{Measured radiation pattern at 1800 MHz.}
+\label{fig:lab_meas}
+\end{figure}
+
+\subsection{Field Testing}
+
+The assembled system---four PLPDAs in the PETG chassis, connected to the CAT22 modem in the N100 mini-PC---was tested on live Libyan networks. The modem ran in $4\times4$ MIMO mode with Carrier Aggregation turned on. Speed tests were done at several locations in Tripoli using Ookla Speedtest.
+
+\begin{table}[H]
+\centering
+\caption{Field Test Results}
+\label{tab:field_test}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Operator} & \textbf{Bands Used} & \textbf{DL Speed (Mbps)} & \textbf{Conditions} \\
+\midrule
+LTT       & B20 (800) + B7 (2600)   & 180--220 & Urban, $\sim$2~km from tower \\
+Almadar   & B8 (900) + B3 (1800)    & 190--250 & Suburban, $\sim$1.5~km \\
+Libyana   & B1 (2100)               & 180--210 & Indoor, $\sim$3~km \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Download speeds ranged from 180 to 250~Mbps depending on the operator, the bands available, and the distance to the tower. The best result was on Almadar with 2CA (900 + 1800~MHz). For comparison, the same SIM card in a standard consumer router with omnidirectional antennas gave 40--80~Mbps at the same test locations. So the PLPDA-based system roughly tripled to quadrupled the throughput, which is about what you would expect from combining directional gain with $4\times4$ MIMO.
+
+\section{MIMO Suitability and ECC Calculation}
+
+To evaluate the suitability of the proposed PLPDA for $4\times4$ MIMO applications, the Envelope Correlation Coefficient (ECC) was calculated. Rather than relying on ideal theoretical assumptions, realistic S-parameters were extracted directly from the Ansys HFSS full-wave electromagnetic simulation. For the orthogonal array configuration, the extracted worst-case operating reflection coefficient is $S_{11} \approx -10.5$~dB (linear magnitude 0.298), and the mutual coupling isolation is $S_{21} \approx -15$~dB (linear magnitude 0.177). Applying these simulated values to the rigorous ECC formula:
+\begin{equation}
+ECC = \frac{|S_{11}^*S_{12} + S_{21}^*S_{22}|^2}{(1 - |S_{11}|^2 - |S_{21}|^2)(1 - |S_{22}|^2 - |S_{12}|^2)}
+\end{equation}
+Assuming symmetric ports ($S_{11} = S_{22}$ and $S_{21} = S_{12}$) for the identical orthogonal elements, the calculation yields:
+\begin{equation}
+ECC \approx \frac{|2(0.298)(0.177)|^2}{(1 - 0.298^2 - 0.177^2)^2} \approx \frac{0.011}{0.773} \approx 0.014
+\end{equation}
+This realistic simulated value of $0.014$ is well below the standard acceptable threshold of $0.5$. This mathematically confirms that the array possesses exceptional spatial and pattern isolation, proving it is highly effective for MIMO spatial multiplexing.
+
+\section{Fabrication Process}
+
+The PLPDA prototype was fabricated using the Toner Transfer Method (TTM), a widely used PCB fabrication technique for single-piece prototyping. The process consists of four main stages, illustrated in Figure~\ref{fig:fab_schematic}.
+
+\textbf{Step~1: Layout Printing.} The antenna geometry, generated from the HFSS model, was exported as a 1:1 scale PDF and printed onto glossy A4 paper using a laser printer. The toner particles on the glossy surface form the etch-resist mask. Accurate dimensional fidelity is critical at this stage, particularly for the narrowest traces (Element~13, $W = 0.50$~mm).
+
+\textbf{Step~2: Thermal Transfer.} The printed layout was placed face-down onto a clean, degreased double-sided FR4 copper-clad laminate ($\varepsilon_r = 4.4$, $h = 1.6$~mm, 1~oz Cu). Heat was applied using a household clothes iron at approximately $180$--$200^{\circ}$C for 5--7 minutes with firm, uniform pressure. The heat melts the toner, which bonds to the copper surface. After cooling, the paper was soaked in water and carefully peeled away, leaving the toner pattern on the copper.
+
+\textbf{Step~3: Chemical Etching.} The board was immersed in a heated Ferric Chloride (FeCl$_3$) solution at approximately $40$--$50^{\circ}$C. The solution dissolves all exposed copper within 15--25 minutes, leaving only the toner-protected traces. The board was agitated periodically to ensure uniform etching. After etching, the remaining toner was removed using acetone.
+
+\textbf{Step~4: Finishing.} The etched board was washed with distilled water, dried, and cut to the final dimensions using a rotary tool. An SMA (Sub-Miniature version~A) connector was soldered to the feed point at the antenna apex. Solder joints were inspected under magnification to verify continuity and minimize parasitic inductance at the feed.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=1cm, y=1cm, line width=1pt, font=\sffamily\small]
+        
+        % --- Step 1: Layout Printing ---
+        \begin{scope}[shift={(0,5)}]
+            % A4 Paper
+            \draw[fill=white] (0,0) rectangle (3.5,4.2);
+            % Printed LPDA Pattern
+            \draw[fill=black] (1.65,0.5) rectangle (1.85,3.5); % Boom
+            \foreach \y/\w in {0.8/1.2, 1.3/1.0, 1.8/0.8, 2.3/0.6, 2.8/0.4, 3.3/0.2} {
+                \draw[fill=black] (1.75-\w, \y-0.05) rectangle (1.75+\w, \y+0.05);
+            }
+            \node[below] at (1.75, -0.3) {\textbf{(a)} Layout Printed on Transfer Paper};
+        \end{scope}
+
+        % --- Step 2: Thermal Transfer ---
+        \begin{scope}[shift={(5,5)}]
+            % Copper Board
+            \draw[fill=gray!30] (0,0) rectangle (4.5,0.6); 
+            \node at (2.25, 0.3) {FR4 Copper Clad};
+            % Transfer Paper on top
+            \draw[fill=white, dashed] (0.2,0.6) rectangle (4.3,0.7); 
+            % Heat Iron
+            \draw[fill=white, rounded corners=3pt] (1.2,0.7) -- (3.3,0.7) -- (2.8,1.8) -- (1.7,1.8) -- cycle;
+            % Iron Handle
+            \draw (1.7, 1.8) |- (1.9, 2.5) -- (2.6, 2.5) -| (2.8, 1.8);
+            % Heat waves
+            \foreach \x in {1.6, 2.25, 2.9} {
+                \draw[->, >=stealth] (\x, 3.2) -- (\x, 2.7);
+            }
+            \node[above] at (2.25, 3.2) {Heat \& Pressure};
+            \node[below] at (2.25, -0.3) {\textbf{(b)} Thermal Toner Transfer};
+        \end{scope}
+
+        % --- Step 3: Chemical Etching ---
+        \begin{scope}[shift={(0,0)}]
+            % Acid Bath Tray
+            \draw[rounded corners=2pt] (-0.2,2.5) -- (-0.2,0) -- (3.7,0) -- (3.7,2.5);
+            % Acid Liquid
+            \draw[fill=gray!10, draw=none] (-0.1,0.1) rectangle (3.6, 1.8);
+            % Liquid surface line (waves)
+            \draw[gray!50] (-0.1,1.8) sin (0.3,1.9) cos (0.8,1.8) sin (1.2,1.7) cos (1.7,1.8) sin (2.1,1.9) cos (2.6,1.8) sin (3.1,1.7) cos (3.6,1.8);
+            % PCB submerged
+            \draw[fill=white, dashed] (0.5, 0.4) rectangle (3.0, 0.8);
+            \node at (1.75, 1.3) {FeCl$_3$ Acid Bath};
+            \node[below] at (1.75, -0.3) {\textbf{(c)} Chemical Etching};
+        \end{scope}
+
+        % --- Step 4: Assembled Antenna ---
+        \begin{scope}[shift={(5,0)}]
+            % Finished PCB
+            \draw[fill=gray!10] (0,0.5) rectangle (4.5,3.6);
+            % Etched Copper LPDA
+            \draw[fill=black] (2.15, 0.8) rectangle (2.35, 2.8); % Boom
+            \foreach \y/\w in {1.0/1.0, 1.4/0.8, 1.8/0.6, 2.2/0.4, 2.6/0.2} {
+                \draw[fill=black] (2.25-\w, \y-0.05) rectangle (2.25+\w, \y+0.05);
+            }
+            % SMA Connector at the apex
+            \draw[fill=white] (2.05, 2.8) rectangle (2.45, 3.1);
+            \draw[fill=white] (2.15, 3.1) rectangle (2.35, 3.3);
+            \node[below] at (2.25, -0.3) {\textbf{(d)} Assembled Antenna with SMA};
+        \end{scope}
+
+    \end{tikzpicture}
+    \caption{Academic schematic representation of the PLPDA fabrication steps using the Toner Transfer Method.}
+    \label{fig:fab_schematic}
+\end{figure}

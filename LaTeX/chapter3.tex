@@ -1,0 +1,132 @@
+\chapter{Literature Review}
+
+\section{Introduction}
+
+This chapter surveys published work on printed log-periodic dipole arrays, miniaturization techniques, gain enhancement, and MIMO antenna designs. The goal is to identify the specific gap that this project addresses.
+
+\section{Printed Log-Periodic Dipole Array Designs}
+
+\subsection{Foundational PLPDA Work}
+
+Casula~\textit{et~al.}~\cite{casula2013} designed a 15-element PLPDA on Arlon AD~250 ($\varepsilon_r = 2.5$, $h = 0.51$~mm) for 4--18~GHz. They introduced a mirror coaxial cable technique to form an infinite balun, achieving $S_{11} < -10$~dB across the full C/X/Ku band with 6--8~dB gain. The phase center varied by only 28~mm over 4.25--13.25~GHz. However, the design does not cover frequencies below 4~GHz~\cite{casula2013}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{images/lit_casula.png}
+\caption{Casula's 15-element PLPDA with mirror coaxial feed~\cite{casula2013}.}
+\label{fig:lit_casula}
+\end{figure}
+
+Sepdiansah~\textit{et~al.}~\cite{sepdiansah2020} built a 15-element PLPDA on FR4 ($\varepsilon_r = 4.4$, $h = 1.6$~mm) for the 5G NR 3.4--3.8~GHz band. The prototype ($143.99 \times 74.84$~mm$^2$) achieved VSWR of 1.205 and a bandwidth of 950~MHz. Measured gain was 3.1~dBi. The 950~MHz bandwidth is too narrow for multi-octave coverage~\cite{sepdiansah2020}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{images/lit_sepdiansah.png}
+\caption{Sepdiansah's FR4 PLPDA for 5G NR~\cite{sepdiansah2020}.}
+\label{fig:lit_sepdiansah}
+\end{figure}
+
+\subsection{Miniaturization Techniques}
+
+Gooran~\textit{et~al.}~\cite{gooran2019} applied Multi-Sigma (MS), Multi-Tau (MT), and meander-line techniques to a 4-element PLPDA on FR4. The MS approach replaced uniform spacing with optimized non-uniform spacing, cutting boom length by 22\%. The MT approach used variable $\tau$ values (0.6--0.89) and extended the bandwidth from 35\% to 86\% (3--7.8~GHz). Average gain was 3.7~dB with 91\% efficiency. None of these techniques extended coverage below 3~GHz.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{images/lit_gooran.png}
+\caption{Gooran's Multi-Sigma and Multi-Tau PLPDA~\cite{gooran2019}.}
+\label{fig:lit_gooran}
+\end{figure}
+
+\subsection{Dual-Band Dipole Elements}
+
+Anim and Jung~\cite{anim2018} replaced straight dipoles with dual-band printed elements in a 25-element LPDA on Rogers RO4003 ($\varepsilon_r = 3.55$). This covered 0.5--10~GHz with 55\% fewer elements than a standard design, 4~dB average gain, and 19\% shorter boom. The expensive Rogers substrate limits commercial applicability.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{images/lit_anim.png}
+\caption{Anim's shortened LPDA with dual-band dipole elements~\cite{anim2018}.}
+\label{fig:lit_anim}
+\end{figure}
+
+\section{Gain Enhancement}
+
+\subsection{Parasitic Cells and SIW Feeding}
+
+Chu~\textit{et~al.}~\cite{chu2017} enhanced the gain of a 4-element PLPDA at 40--50~GHz on Rogers~5880, fed by an SIW. The final design achieved 7.3--12.5~dBi with $S_{11} < -12$~dB. This is millimeter-wave only.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{images/lit_chu.png}
+\caption{Chu's SIW-fed PLPDA with parasitic cells~\cite{chu2017}.}
+\label{fig:lit_chu}
+\end{figure}
+
+\subsection{Landstorfer Shaping and ZIM Loading}
+
+Chen~\textit{et~al.}~\cite{chen2021} combined Landstorfer-shaped dipoles with zero-index metamaterial (ZIM) cells in a Ka-band (26.5--40~GHz) PLPDA on Rogers~5880. Measured gain: $10.5 \pm 0.5$~dBi. Whether this approach works at sub-6~GHz is unknown.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{images/lit_chen.png}
+\caption{Chen's Landstorfer PLPDA with ZIM loading~\cite{chen2021}.}
+\label{fig:lit_chen}
+\end{figure}
+
+\subsection{Ink-Printed Flexible Arrays}
+
+Li~\textit{et~al.}~\cite{li2020} screen-printed a silver-ink dipole array on polyester fabric for 23--30~GHz. Maximum gain was 4.2~dBi, about 4~dB lower than a copper version. Narrow band, millimeter-wave focus, not relevant for sub-6~GHz.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{images/lit_li.png}
+\caption{Li's flexible ink-printed dipole array~\cite{li2020}.}
+\label{fig:lit_li}
+\end{figure}
+
+\section{MIMO Antenna Designs}
+
+\subsection{Offset MIMO Using Log-Periodic Arrays}
+
+Fakharian~\textit{et~al.}~\cite{fakharian2022} designed a two-port offset MIMO on RT-5880 for Ku/K-band (12--22~GHz), as shown in Figure~\ref{fig:lit_fakharian}. The structure consists of two interleaved log-periodic arrays with spatially offset feed points to minimize mutual coupling. Peak gain: 4.2--10.7~dBi, Envelope Correlation Coefficient (ECC) $< 0.03$, isolation above 23.5~dB. Operating range is far above sub-6~GHz cellular bands.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{images/lit_fakharian.png}
+\caption{Fakharian's offset MIMO antenna~\cite{fakharian2022}.}
+\label{fig:lit_fakharian}
+\end{figure}
+
+\subsection{$4\times4$ MIMO with Folded Ground Planes}
+
+Ahmad~\textit{et~al.}~\cite{ahmad2018} built a $4\times4$ MIMO at 2.4~GHz on FR4 with 73~MHz bandwidth, $ECC = 0.015$, and isolation above 10~dB. The 73~MHz bandwidth is completely insufficient for multi-octave coverage.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{images/lit_ahmad.png}
+\caption{Ahmad's $4\times4$ MIMO antenna with folded ground plane~\cite{ahmad2018}.}
+\label{fig:lit_ahmad}
+\end{figure}
+
+\subsection{Wideband Log-Periodic for Direction Finding}
+
+Harrison and Jessup~\cite{harrison2012} built eight slant-polarized log-periodic elements covering 700~MHz--6~GHz on Rogers RT5880 Duroid. Bore-sight gains approached 7~dBi. This validates the log-periodic topology for the 700~MHz--6~GHz range but uses a direction-finding configuration, not MIMO spatial multiplexing.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{images/lit_harrison.png}
+\caption{Harrison's circular log-periodic direction-finding array~\cite{harrison2012}.}
+\label{fig:lit_harrison}
+\end{figure}
+
+\section{Research Gap}
+
+The key gaps across the reviewed literature:
+
+\begin{enumerate}
+\item No published PLPDA provides continuous $S_{11} < -10$~dB from 800~MHz through 5.5~GHz.
+\item Most high-performance designs use expensive substrates (Rogers, Arlon).
+\item Gain enhancement techniques have only been tested at millimeter-wave frequencies.
+\item No PLPDA has been designed, fabricated, and field-tested specifically for $4\times4$ MIMO cellular router integration on FR4 covering the Libyan cellular bands.
+\end{enumerate}
+
+This project fills the gap with a 13-element PLPDA on FR4, covering 800 MHz-5.5 GHz continuously with a peak gain ranging from 3.58 to 8.97 dBi \cite{balanis2016}, fabricated via chemical etching and field-tested on Libyan networks.

@@ -1,0 +1,55 @@
+$begin '$base_index$'
+  $begin 'properties'
+    all_levels=000000000000
+    time(year=000000002026, month=000000000004, day=000000000008, hour=000000000002, min=000000000016, sec=000000000015)
+    version=000000000000
+  $end 'properties'
+  $begin '$base_index$'
+    $index$(pos=000000000000, lin=000000000001, lvl=000000000000)
+  $end '$base_index$'
+$end '$base_index$'
+$begin 'SolutionBlock1'
+	ProductName=''
+	CircuitName='HFSSDesign1'
+	VersionID=154
+	PostProcess=false
+	LossLess=true
+	NextUniqueID=478
+	MoveBackwards=false
+	$begin 'VariationIDs'
+		Map(V='Front_Ext=\'20mm\' h=\'1.6000000000000001mm\' L1=\'160mm\' L10=\'26.82mm\' L11=\'21.989999999999998mm\' L12=\'18.030000000000001mm\' L13=\'14.789999999999999mm\' L2=\'131.19999999999999mm\' L3=\'107.58mm\' L4=\'88.219999999999999mm\' L5=\'72.340000000000003mm\' L6=\'59.32mm\' L7=\'48.640000000000001mm\' L8=\'39.890000000000001mm\' L9=\'32.710000000000001mm\' Port_Y=\'3.010000000000002mm\' R1=\'248.91mm\' R10=\'41.719999999999999mm\' R11=\'34.210000000000001mm\' R12=\'28.050000000000001mm\' R13=\'23.010000000000002mm\' R2=\'204.11000000000001mm\' R3=\'167.36000000000001mm\' R4=\'137.24000000000001mm\' R5=\'112.54000000000001mm\' R6=\'92.280000000000001mm\' R7=\'75.670000000000002mm\' R8=\'62.060000000000002mm\' R9=\'50.890000000000001mm\' Sub_Margin=\'10mm\' W1=\'10mm\' W10=\'1.6799999999999999mm\' W11=\'1.3700000000000001mm\' W12=\'1.1299999999999999mm\' W13=\'0.92000000000000004mm\' W2=\'8.1999999999999993mm\' W3=\'6.7199999999999998mm\' W4=\'5.5099999999999998mm\' W5=\'4.5199999999999996mm\' W6=\'3.71mm\' W7=\'3.04mm\' W8=\'2.4900000000000002mm\' W9=\'2.04mm\' Wf=\'4mm\'', ID=356)
+	$end 'VariationIDs'
+	$begin 'LinkedDataList'
+	$end 'LinkedDataList'
+	$begin 'InitialMeshes'
+		M(VID=356, Ver=154, Dir='DV356_V154.imesh/')
+	$end 'InitialMeshes'
+	MeshAssemVersionID=0
+	$begin 'NextAssemVersionID'
+		NextUniqueID=1
+		MoveBackwards=false
+	$end 'NextAssemVersionID'
+	$begin 'DefinitionMeshes'
+		$begin 'DefMeshes_Comp-1'
+			DefinitionID=-1
+			VersionID=0
+			VIDMap('Front_Ext=\'20mm\' h=\'1.6000000000000001mm\' L1=\'160mm\' L10=\'26.82mm\' L11=\'21.989999999999998mm\' L12=\'18.030000000000001mm\' L13=\'14.789999999999999mm\' L2=\'131.19999999999999mm\' L3=\'107.58mm\' L4=\'88.219999999999999mm\' L5=\'72.340000000000003mm\' L6=\'59.32mm\' L7=\'48.640000000000001mm\' L8=\'39.890000000000001mm\' L9=\'32.710000000000001mm\' Port_Y=\'3.010000000000002mm\' R1=\'248.91mm\' R10=\'41.719999999999999mm\' R11=\'34.210000000000001mm\' R12=\'28.050000000000001mm\' R13=\'23.010000000000002mm\' R2=\'204.11000000000001mm\' R3=\'167.36000000000001mm\' R4=\'137.24000000000001mm\' R5=\'112.54000000000001mm\' R6=\'92.280000000000001mm\' R7=\'75.670000000000002mm\' R8=\'62.060000000000002mm\' R9=\'50.890000000000001mm\' Sub_Margin=\'10mm\' W1=\'10mm\' W10=\'1.6799999999999999mm\' W11=\'1.3700000000000001mm\' W12=\'1.1299999999999999mm\' W13=\'0.92000000000000004mm\' W2=\'8.1999999999999993mm\' W3=\'6.7199999999999998mm\' W4=\'5.5099999999999998mm\' W5=\'4.5199999999999996mm\' W6=\'3.71mm\' W7=\'3.04mm\' W8=\'2.4900000000000002mm\' W9=\'2.04mm\' Wf=\'4mm\'', 369)
+			DM(VID=369, Ver=0, Dir='NDV369_V0.dmesh/')
+		$end 'DefMeshes_Comp-1'
+	$end 'DefinitionMeshes'
+	$begin 'MI'
+		$begin 'SubData'
+			ID=0
+			MI(VID=356, Ver=154, Dir='DV356_MI0_V154.sd/')
+		$end 'SubData'
+	$end 'MI'
+	VersionID2=155
+$end 'SolutionBlock1'
+$begin 'BlockMapName'
+	FileHeader='SolutionBlock1'
+	'SolutionKey(SimSetup=67, Instance=\'SetupDefinition\', Solution=-1, VersionID=154)'='SolutionBlock6'
+	'SolutionKey(SimSetup=67, Instance=\'SolutionDefinition\', Solution=291, VersionID=0)'='SolutionBlock5'
+	'SolutionKey(SimSetup=67, Instance=\'SolutionDefinition\', Solution=68, VersionID=156)'='SolutionBlock2'
+	'SolutionKey(SimSetup=67, Instance=\'SolutionDefinition\', Solution=69, VersionID=156)'='SolutionBlock3'
+	'SolutionKey(SimSetup=67, Instance=\'SolutionDefinition\', Solution=73, VersionID=156)'='SolutionBlock4'
+$end 'BlockMapName'

@@ -1,0 +1,310 @@
+\chapter{Antenna Fundamentals and Theoretical Background}
+
+\section{Introduction}
+
+This chapter covers the electromagnetic theory and antenna principles that the PLPDA design builds on. It starts from Maxwell's equations, moves through wave propagation and transmission line theory, then covers the standard antenna parameters. The last part goes through Carrel's LPDA design method~\cite{carrel1961}, which is used directly in Chapter~4 to size the 13 elements.
+
+\section{Maxwell's Equations and Electromagnetic Radiation}
+
+\subsection{The Governing Equations}
+
+Everything an antenna does is governed by Maxwell's equations. In differential form for time-harmonic fields ($e^{j\omega t}$ convention)~\cite{balanis2016}:
+
+\textbf{Faraday's Law:}
+\begin{equation}
+\nabla \times \mathbf{E} = -j\omega\mu\mathbf{H}
+\label{eq:faraday}
+\end{equation}
+A changing magnetic field produces a circulating electric field.
+
+\textbf{Amp\`{e}re's Law with Maxwell's Displacement Current:}
+\begin{equation}
+\nabla \times \mathbf{H} = \mathbf{J} + j\omega\varepsilon\mathbf{E}
+\label{eq:ampere}
+\end{equation}
+The $j\omega\varepsilon\mathbf{E}$ term is the displacement current. This is the mechanism by which fields detach from the conductor and propagate as a wave.
+
+\subsection{Gauss's Laws}
+
+The remaining two of Maxwell's equations describe the divergence properties of the electric and magnetic fields. While the curl equations (Faraday's and Amp\`{e}re's Laws) govern how fields propagate and interact dynamically, Gauss's Laws constrain the field topology by relating the flux through a closed surface to the enclosed sources.
+
+\textbf{Gauss's Law for Electric Fields:}
+\begin{equation}
+\nabla \cdot \mathbf{D} = \rho_v
+\label{eq:gauss_e}
+\end{equation}
+where $\mathbf{D} = \varepsilon\mathbf{E}$. Electric flux lines start and end on charges. On a dipole, charges accumulate at the tips and the feed gap, and this charge distribution is directly tied to the antenna's input impedance \cite{3}. In a charge-free region ($\rho_v = 0$), the divergence of $\mathbf{D}$ is zero, meaning field lines cannot start or stop in empty space. They either close on themselves or extend to infinity. This is part of why a radiating field can sustain itself in the far zone without any conductors nearby.
+
+\textbf{Gauss's Law for Magnetic Fields:}
+\begin{equation}
+\nabla \cdot \mathbf{B} = 0
+\label{eq:gauss_m}
+\end{equation}
+Magnetic field lines always close on themselves. There are no magnetic monopoles. Every field line that leaves a surface must also come back in. For a current-carrying dipole arm, the magnetic field wraps around the conductor in closed loops.
+
+\subsection{The Wave Equation}
+
+Taking the curl of Faraday's Law and substituting Amp\`{e}re's Law and Gauss's Law gives the wave equation in a source-free region:
+\begin{equation}
+\nabla^2\mathbf{E} + k^2\mathbf{E} = 0
+\label{eq:wave}
+\end{equation}
+where $k = \omega\sqrt{\mu\varepsilon}$. A plane wave going in the $+z$ direction looks like:
+\begin{equation}
+\mathbf{E}(z) = E_0 \, e^{-jkz} \vec{a}_x
+\end{equation}
+
+The phase velocity is $v_p = 1/\sqrt{\mu\varepsilon}$. In free space that is $c = 3 \times 10^8$~m/s. On FR4 ($\varepsilon_r = 4.4$) it drops to about $0.477c$.
+
+\subsection{Intrinsic Impedance}
+
+Intrinsic impedance is defined as the ratio of the electric field magnitude to the magnetic field magnitude for a propagating wave. 
+\begin{equation}
+\eta = \sqrt{\frac{\mu}{\epsilon}}
+\end{equation}
+In free space, $\eta_0 = 120\pi \approx 377~\Omega$. For a wave propagating in the +z direction with the electric field in the x-direction (as in Equation 2.6), the corresponding magnetic field vector is:
+\begin{equation}
+H(z) = \frac{E_0}{\eta} e^{-jkz} \vec{a}_y
+\end{equation}
+
+\section{Transmission Line Theory}
+
+\subsection{The Telegrapher's Equations}
+
+A transmission line is modeled with distributed $R$, $L$, $G$, $C$ parameters per unit length~\cite{pozar2012}:
+\begin{equation}
+\frac{dV}{dz} = -(R + j\omega L)\, I(z), \quad \frac{dI}{dz} = -(G + j\omega C)\, V(z)
+\end{equation}
+The general solution is $V(z) = V_0^+ e^{-\gamma z} + V_0^- e^{+\gamma z}$ where $\gamma = \alpha + j\beta$ and the characteristic impedance is:
+\begin{equation}
+Z_0 = \sqrt{\frac{R+j\omega L}{G+j\omega C}}
+\end{equation}
+
+\subsection{Parallel Strip Line Impedance}
+
+The PLPDA feedline operates as a broadside-coupled parallel strip transmission line (or twin-lead) on FR4, rather than a standard microstrip, because it consists of two parallel conductors on opposite sides of the substrate without a solid ground plane. The characteristic impedance $Z_0$ of such parallel strips is determined by the strip width $W$ and the substrate thickness $h$, as detailed in standard transmission line reference texts such as Wadell \cite{wadell}.
+
+\subsection{Reflection Coefficient and VSWR}
+
+When a transmission line is terminated with a load impedance that differs from its characteristic impedance, a portion of the incident wave is reflected back toward the source. The following relations quantify this mismatch~\cite{pozar2012}:
+\begin{align}
+\Gamma &= \frac{Z_{in} - Z_0}{Z_{in} + Z_0} \\[6pt]
+RL~\text{(dB)} &= -20\log_{10}|\Gamma| \\[6pt]
+VSWR &= \frac{1 + |\Gamma|}{1 - |\Gamma|}
+\end{align}
+The standard criterion is $S_{11} \leq -10$~dB, giving $|\Gamma| \leq 0.316$ and VSWR~$\leq 2.0$.
+
+\section{Fundamental Antenna Parameters}
+
+\subsection{Radiation Pattern}
+
+The radiation pattern shows how an antenna distributes its radiated power across different directions in the far field~\cite{balanis2016,ieee145}. It is usually plotted as a polar diagram in two planes: the E-plane (which contains the electric field vector and the direction of maximum radiation) and the H-plane (which contains the magnetic field vector). The main features to look at are the main lobe, side lobes, back lobe, half-power beamwidth (HPBW), and the null directions. The far-field condition requires:
+\begin{equation}
+R_f \geq \frac{2D^2}{\lambda}
+\end{equation}
+where $D$ is the largest antenna dimension and $R_f$ is the far-field distance.
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=0.7\textwidth]{images/typical_pattern.png}
+\caption{Typical radiation pattern illustrating the main lobe, side lobes, half-power beamwidth (HPBW), and first-null beamwidth (FNBW).}
+\label{fig:typical_pattern}
+\end{figure}
+
+\subsection{Directivity, Gain, and Efficiency}
+
+\textbf{Directivity} is a measure of how much an antenna focuses radiation in a given direction compared to a hypothetical isotropic source~\cite{balanis2016}:
+\begin{equation}
+D(\theta, \phi) = \frac{4\pi \, U(\theta, \phi)}{P_{rad}}
+\end{equation}
+$U$ is the radiation intensity in watts per steradian, $P_{rad}$ is the total power radiated. A simple half-wave dipole has a directivity of about 2.15~dBi.
+
+\textbf{Radiation efficiency} accounts for power lost inside the antenna:
+\begin{equation}
+\eta_{rad} = \frac{P_{rad}}{P_{in}} = \frac{R_r}{R_r + R_{loss}}
+\end{equation}
+$R_r$ is the radiation resistance and $R_{loss}$ is the loss resistance (ohmic and dielectric). On FR4 with $\tan\delta = 0.02$, the efficiency gets worse at higher frequencies because the dielectric absorbs more.
+
+\textbf{Gain} ties these together:
+\begin{equation}
+G = \eta_{rad} \cdot D
+\end{equation}
+For a CPE router antenna, gain is probably the single most important number. It feeds directly into the link budget calculation and determines what data rate the modem can sustain at a given distance from the tower.
+
+\textbf{Envelope Correlation Coefficient (ECC):} In Multiple-Input Multiple-Output (MIMO) antenna systems, the ECC measures how independent the radiation patterns and the S-parameters of the antennas are~\cite{balanis2016}. A lower ECC (typically $< 0.5$ for cellular routers) indicates good isolation and low correlation, allowing the MIMO system to effectively multiply the channel capacity.
+
+\subsection{Bandwidth}
+
+For Ultra-Wideband (UWB) antennas, fractional bandwidth is defined as~\cite{ieee145}:
+\begin{equation}
+FBW = \frac{2(f_H - f_L)}{f_H + f_L} \times 100\%
+\label{eq:fbw}
+\end{equation}
+This is the standard IEEE definition. It works better than an absolute MHz figure for multi-octave antennas because it captures the relative spread of the band regardless of center frequency. A narrowband patch antenna might have $FBW = 5\%$, while the PLPDA in this project ($f_L = 800$~MHz, $f_H = 5500$~MHz) has $FBW \approx 149.2\%$, which is a bandwidth ratio of 6.88:1. Using MHz alone (4700~MHz) does not convey how far apart the two edges are relative to the center.
+
+\subsection{Input Impedance}
+
+The input impedance of an antenna is the ratio of voltage to current at its feed terminals, and it determines how effectively the antenna couples to the transmission line. It is expressed as~\cite{balanis2016}:
+\begin{equation}
+Z_{in} = R_{in} + jX_{in}
+\end{equation}
+$R_{in}$ includes $R_r$ and $R_{loss}$. $X_{in}$ is the reactance.
+
+\subsection{Polarization}
+
+Polarization describes the orientation of the electric field vector as seen by an observer looking along the direction of propagation~\cite{balanis2016}.
+
+\begin{enumerate}
+\item \textbf{Linear polarization:} The electric field oscillates back and forth in one fixed plane. A horizontal dipole radiates a horizontally polarized wave; a vertical dipole radiates a vertically polarized one. The PLPDA in this project uses horizontal dipole arms, so it produces horizontal linear polarization.
+
+\item \textbf{Circular polarization:} The field vector rotates at the wave frequency, tracing a circle. This needs two orthogonal field components of equal magnitude with a $90^{\circ}$ phase difference. It can be right-hand (RHCP) or left-hand (LHCP). Circularly polarized antennas are common in GPS and satellite links \cite{balanis2016}.
+
+\item \textbf{Elliptical polarization:} The general case. The tip of the field vector traces an ellipse. Linear and circular are just special cases of this.
+\end{enumerate}
+
+\textbf{Polarization Purity and Cross-Polarization:}
+It is important to note that cross-polarization is not a separate type of polarization, but rather a metric of polarization purity. It refers to the field component that is orthogonal to the intended polarization. If the antenna is supposed to radiate horizontally, the vertical component is the cross-pol. It is quantified by the cross-polarization discrimination (XPD):
+\begin{equation}
+XPD~\text{(dB)} = 20\log_{10}\left(\frac{|E_{co}|}{|E_{cross}|}\right)
+\end{equation}
+High XPD means the antenna is doing a good job of keeping its energy in the intended polarization. This matters for MIMO systems that may use polarization diversity between elements.
+
+\section{Frequency-Independent Antenna Theory}
+
+\subsection{Rumsey's Principle}
+
+Rumsey (1957) observed that if an antenna's shape is fully defined by angles alone, then its electrical properties---impedance, pattern, polarization---will not depend on frequency~\cite{rumsey1957,balanis2016}. The idea comes from the fact that Maxwell's equations are scale-invariant: if you scale a structure by some factor and simultaneously scale the wavelength by the same factor, the field solution is identical~\cite{balanis2016}.
+
+In practice, a few antenna types get close to this ideal:
+\begin{itemize}
+\item \textbf{Equiangular spiral:} The arms follow $r = r_0 e^{a\phi}$, a curve defined entirely by the growth rate angle. These typically achieve bandwidth ratios above 10:1. They are used in electronic warfare and spectrum monitoring (see Figure~\ref{fig:spiral}).
+\item \textbf{Conical log-spiral:} A 3D spiral wound on a cone. The cone angle and the spiral growth rate are the only parameters. Used in VHF--microwave direction finding.
+\item \textbf{Bow-tie (biconical):} Two opposing cones defined by a single half-angle. The input impedance is theoretically constant with frequency, though in practice it drifts because real implementations are finite (see Figure~\ref{fig:bowtie}).
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/spiral}
+        \caption{Equiangular spiral geometry}
+        \label{fig:spiral}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/bowtie}
+        \caption{Bow-tie (biconical) geometry}
+        \label{fig:bowtie}
+    \end{subfigure}
+    \caption{Examples of frequency-independent structures~\cite{balanis2016}.}
+    \label{fig:freq_indep}
+\end{figure}
+
+The LPDA is not truly frequency-independent because it uses discrete dipole elements rather than a smooth angle-defined shape. But by spacing a set of dipoles in a log-periodic ratio, it approximates Rumsey's principle closely enough to cover multi-octave bands~\cite{rumsey1957}.
+
+\subsection{The Log-Periodic Principle}
+
+The LPDA achieves wide bandwidth by making each successive dipole a scaled copy of the previous one, with all dimensions multiplied by the scale factor $\tau$ (where $0 < \tau < 1$). This ratio is defined as the ratio of the length (or spacing) of element $n+1$ to that of element $n$. The antenna's response repeats periodically on a logarithmic frequency axis~\cite{carrel1961}.
+
+\section{Theory of the Log-Periodic Dipole Array}
+
+\subsection{Geometric Definition}
+
+An LPDA consists of $N$ parallel dipoles arranged along a boom~\cite{carrel1961}. Three parameters define the whole geometry: the scale factor ($\tau$), the spacing factor ($\sigma$), and the half-angle ($\alpha$), all of which are illustrated in Figure~\ref{fig:lpda_params}.
+
+\textbf{Scale Factor ($\tau$):}
+\begin{equation}
+\tau = \frac{L_{n+1}}{L_n} = \frac{R_{n+1}}{R_n} = \frac{d_{n+1}}{d_n}
+\label{eq:tau}
+\end{equation}
+
+\textbf{Spacing Factor ($\sigma$):}
+\begin{equation}
+\sigma = \frac{d_n}{2L_n}
+\label{eq:sigma}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/lpda_parameters.png}
+\caption{LPDA geometry: element lengths $L_n$, spacings $d_n$, distances from apex $R_n$, half-angle $\alpha$~\cite{carrel1961}.}
+\label{fig:lpda_params}
+\end{figure}
+
+The half-angle of the virtual cone formed by the element tips:
+\begin{equation}
+\alpha = \arctan\left(\frac{1 - \tau}{4\sigma}\right)
+\label{eq:alpha}
+\end{equation}
+
+\subsection{The Active Region}
+
+At any given operating frequency, only a few elements near half-wavelength resonance actually radiate. This subset is called the active region. Its bandwidth factor~\cite{carrel1961}:
+\begin{equation}
+B_{ar} = 1.1 + 7.7(1 - \tau)^2 \cot\alpha
+\end{equation}
+
+\subsection{Design Bandwidth and Number of Elements}
+
+The structure bandwidth is:
+\begin{equation}
+B_s = B \times B_{ar}
+\end{equation}
+where $B = f_{max}/f_{min}$. The number of elements needed:
+\begin{equation}
+N = 1 + \frac{\log_{10}(B_s)}{\log_{10}(1/\tau)}
+\label{eq:num_elements}
+\end{equation}
+
+\subsection{Relationship Between $\sigma$, $\tau$, and Directivity}
+
+Carrel's design curves plot contours of constant directivity against $\sigma$ and $\tau$. Increasing $\tau$ (closer to~1) improves directivity but needs more elements to cover the same band. Increasing $\sigma$ helps up to a point, after which the mutual coupling between elements weakens and directivity drops.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/carrel_curve.png}
+\caption{Carrel's $\sigma$--$\tau$ contour chart showing lines of constant directivity.}
+\label{fig:carrel_curve}
+\end{figure}
+
+For this project ($\tau = 0.82$, $\sigma = 0.14$), the chart predicts roughly 7.5--8.5~dBi directivity.
+
+\subsection{The Feeding Mechanism}
+
+Adjacent elements need to be fed with opposite phase ($180^{\circ}$ reversal). In a wire-boom LPDA, this is done by physically crossing the transmission line between each pair of elements. In a printed version on a PCB, the same effect is achieved by putting alternating dipole arms on the top and bottom copper layers.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{images/lpda_feed.png}
+\caption{Dual-sided feeding mechanism: alternating arms on top/bottom layers provide the $180^{\circ}$ phase reversal.}
+\label{fig:lpda_feed}
+\end{figure}
+
+The central feedline runs between the two layers. Top-layer arms connect to one strip, bottom-layer arms to the other. No physical crossover is needed.
+
+\section{Substrate Effects on Printed Antennas}
+
+\subsection{Dielectric Loading}
+
+The substrate shortens the effective wavelength by about $1/\sqrt{\varepsilon_{eff}}$. This is why a printed dipole on FR4 is physically smaller than a free-space dipole at the same frequency~\cite{pozar2012}.
+
+\subsection{Dielectric Losses}
+
+The FR4 substrate used in this project has a loss tangent of $\tan\delta = 0.02$. The dielectric attenuation constant, which quantifies the power lost per unit length due to the lossy substrate, can be given as~\cite{pozar2012}:
+\begin{equation}
+\alpha_d = \frac{k_0 \varepsilon_r (\varepsilon_{eff} - 1) \tan\delta}{2\sqrt{\varepsilon_{eff}}(\varepsilon_r - 1)} \quad \text{(Np/m)}
+\end{equation}
+where $k_0 = 2\pi / \lambda_0 = \omega\sqrt{\mu_0 \varepsilon_0}$ is the free-space wave number, and $\varepsilon_{eff}$ is the effective permittivity of the substrate, typically approximated for a microstrip-like geometry as:
+\begin{equation}
+\varepsilon_{eff} \approx \frac{\varepsilon_r + 1}{2} + \frac{\varepsilon_r - 1}{2} \cdot \frac{1}{\sqrt{1 + 12h/W}}
+\end{equation}
+This attenuation grows with frequency, so there is a measurable gain drop at the upper band edge.
+
+\subsection{Surface Waves}
+
+Surface waves become a concern when the substrate is electrically thick. The TM$_0$ cutoff is roughly~\cite{pozar2012}:
+\begin{equation}
+h > \frac{\lambda_0}{4\sqrt{\varepsilon_r - 1}}
+\end{equation}
+At 5.5~GHz that threshold is about 7.4~mm, well above the 1.6~mm FR4 used here. Surface waves are guided modes that propagate along the dielectric--air interface rather than radiating into free space. When excited, they carry power away from the intended radiation, reducing the antenna's radiation efficiency and distorting the pattern. In array environments, surface waves can also couple between adjacent elements, increasing mutual coupling and degrading isolation. For the present design, the electrically thin substrate effectively suppresses all higher-order surface-wave modes, ensuring that the radiated fields dominate and the PLPDA achieves its predicted gain across the full operating band.
